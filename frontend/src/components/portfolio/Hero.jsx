@@ -4,10 +4,10 @@ import { RESUME, RESUME_PDF, PROFILE_PHOTO } from "@/data/resume";
 import { motion } from "framer-motion";
 
 const roles = [
+  "Associate Software Developer",
+  "Software Engineer",
   "Backend Developer",
   "Python & FastAPI Developer",
-  "AI/ML Developer",
-  "Software Engineer",
 ];
 
 export default function Hero() {
@@ -54,7 +54,7 @@ export default function Hero() {
       className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden px-6"
     >
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10">
-        
+
         {/* Left Intro Text Column */}
         <div className="md:col-span-7 flex flex-col items-start text-left">
           <motion.div

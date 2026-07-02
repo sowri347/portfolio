@@ -36,3 +36,5 @@ Thumbs.db
 
 # Package manager lockfile (keep one; we use package-lock.json)
 yarn.lock
+
+.vercel

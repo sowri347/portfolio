@@ -1,0 +1,49 @@
+# ========================
+# Backend .gitignore
+# ========================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.env/
+
+# Environment files (contain secrets)
+.env
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+
+# Linting
+.flake8
+.ruff_cache/
+
+# Logs
+*.log
+
+# Misc
+.DS_Store
+Thumbs.db

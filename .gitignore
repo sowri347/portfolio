@@ -1,0 +1,20 @@
+# ========================
+# Root-level .gitignore
+# ========================
+
+# Temp / extracted build artifacts
+temp_extract/
+temp_extract_2/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Gemini / AI agent
+.gemini/

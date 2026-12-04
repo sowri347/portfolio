@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import html
 import logging
 import asyncio
 from pathlib import Path
@@ -83,7 +84,10 @@ async def get_status_checks():
 
 
 def build_email_html(payload: ContactMessage) -> str:
-    safe_msg = payload.message.replace("\n", "<br/>")
+    safe_name = html.escape(payload.name)
+    safe_email = html.escape(str(payload.email))
+    safe_subject = html.escape(payload.subject or 'Portfolio Contact')
+    safe_msg = html.escape(payload.message).replace("\n", "<br/>")
     return f"""
     <table width="100%" cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; background:#0F172A; padding:24px;">
       <tr>
@@ -91,9 +95,9 @@ def build_email_html(payload: ContactMessage) -> str:
           <table width="600" align="center" cellpadding="0" cellspacing="0" style="background:#1E293B; border-radius:12px; padding:32px; color:#F8FAFC;">
             <tr><td>
               <h2 style="margin:0 0 16px; color:#3B82F6; font-size:22px;">New Portfolio Message</h2>
-              <p style="margin:0 0 8px;"><strong style="color:#94A3B8;">From:</strong> {payload.name}</p>
-              <p style="margin:0 0 8px;"><strong style="color:#94A3B8;">Email:</strong> {payload.email}</p>
-              <p style="margin:0 0 8px;"><strong style="color:#94A3B8;">Subject:</strong> {payload.subject or 'Portfolio Contact'}</p>
+              <p style="margin:0 0 8px;"><strong style="color:#94A3B8;">From:</strong> {safe_name}</p>
+              <p style="margin:0 0 8px;"><strong style="color:#94A3B8;">Email:</strong> {safe_email}</p>
+              <p style="margin:0 0 8px;"><strong style="color:#94A3B8;">Subject:</strong> {safe_subject}</p>
               <hr style="border:none; border-top:1px solid #334155; margin:20px 0;"/>
               <p style="margin:0 0 8px; color:#94A3B8;"><strong>Message</strong></p>
               <div style="background:#0F172A; border:1px solid #334155; border-radius:8px; padding:16px; line-height:1.6; color:#E2E8F0;">

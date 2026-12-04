@@ -83,6 +83,7 @@ body {
     -webkit-text-fill-color: transparent;
     background-size: 200% 100%;
 }
+
 .text-gradient-animated {
     background: linear-gradient(90deg, #60a5fa, #818cf8, #22d3ee, #60a5fa);
     background-size: 300% 100%;
@@ -129,6 +130,35 @@ body {
     filter: blur(80px);
     opacity: 0.4;
     pointer-events: none;
+}
+
+/* Card subtle top shimmer */
+.card-sheen {
+    position: relative;
+}
+.card-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(96, 165, 250, 0.22),
+        rgba(255, 255, 255, 0.04) 45%,
+        rgba(6, 182, 212, 0.18)
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.65;
+    transition: opacity 0.3s ease;
+}
+.card-sheen:hover::before {
+    opacity: 1;
 }
 
 /* Typing caret */
